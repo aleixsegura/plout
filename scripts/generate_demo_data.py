@@ -636,7 +636,7 @@ for symbol, path in paths.items():
     shift = math.log(last_eur[symbol]) - path[-1][1]
     crypto = FACTOR_MODEL[symbol][1] == "crypto"
     price_series[symbol] = dict(
-        source="coinbase" if crypto else "onvista",
+        source="coinbase" if crypto else ("nasdaq" if next(p["currency"] for p in POSITIONS_RAW if p["symbol"] == symbol) == "USD" else "justetf"),
         market="Coinbase" if crypto else next(p["exchange"] for p in POSITIONS_RAW if p["symbol"] == symbol),
         currency="EUR" if crypto else next(p["currency"] for p in POSITIONS_RAW if p["symbol"] == symbol),
         at=ts(TODAY),
@@ -646,7 +646,7 @@ for symbol, path in paths.items():
 
 (OUT / "prices.json").write_text(json.dumps(dict(
     updatedAt=ts(TODAY),
-    source="onvista (DEGIRO products), Coinbase (crypto), ECB reference rates (FX)",
+    source="Nasdaq (US listings), justETF and Euronext (European listings), Coinbase (crypto), ECB reference rates (FX)",
     baseCurrency="EUR",
     unresolved=[],
     series=price_series,

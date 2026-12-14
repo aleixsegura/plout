@@ -370,11 +370,13 @@ Also run by `npm run dev`, with the same 12-hour `--max-age-hours` rule: `plout 
 
 | Source | Covers |
 |---|---|
-| `api.onvista.de` | every DEGIRO product, looked up by ISIN; US stocks price off their home listing in USD, Tradegate products off Xetra |
+| Nasdaq historical quotes (`api.nasdaq.com`) | US listings, by ticker, in USD |
+| justETF chart API | every UCITS ETF and most large European stocks, by ISIN, in EUR (late-evening quote, like Tradegate's) — and the benchmark |
+| Euronext historical CSV | Euronext listings justETF doesn't carry (e.g. Euronext Paris stocks), by ISIN; it serves two years, so older closes are kept from the previous run |
 | Coinbase daily candles | crypto, quoted straight in EUR |
 | ECB reference rates (`api.frankfurter.dev`) | the FX conversion of non-EUR closes |
 
-The ISIN comes from `positions.json` or, for exports from before that field, from the trades in `taxes.json`. A series that fails to download keeps the previous run's copy. Yahoo is deliberately not used: its keyless chart API answers 429 more often than not.
+The ISIN comes from `positions.json` or, for exports from before that field, from the trades in `taxes.json`. A series that fails to download keeps the previous run's copy. Requests to each host go out one second apart, and a host's first 429 stops requests to it for the rest of the run; the holdings it would have priced fall through to the next source or keep their previous copy. Yahoo and onvista are deliberately not used: both rate-limit keyless clients for hours.
 
 ```bash
 plout prices
