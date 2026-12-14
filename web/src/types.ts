@@ -37,7 +37,7 @@ export interface MarketCapsFile {
 // closes per holding, converted to EUR, keyed by the symbol the app uses.
 // Dates are ascending and unique; weekends only appear for crypto.
 export interface PriceSeries {
-  /** "onvista" or "coinbase". */
+  /** "nasdaq", "justetf", "euronext" or "coinbase" ("onvista" in older exports). */
   source: string;
   isin?: string;
   /** Venue the closes come from ("Xetra", "NYSE", "Coinbase", …). */
